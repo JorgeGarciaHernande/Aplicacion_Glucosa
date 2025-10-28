@@ -11,16 +11,18 @@ dependencies:
   flutter:
     sdk: flutter
 
-  # Internacionalización
-  intl: ^0.18.1
+  # 🌎 Internacionalización y localización
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
 
-  # Íconos
+  # 🎨 Íconos
   cupertino_icons: ^1.0.8
 
   # 📊 Librería para gráficas
   fl_chart: ^0.69.0
 
-  # 🗄 Librerías para almacenamiento local con Hive (versiones compatibles)
+  # 🗄 Librerías para almacenamiento local con Hive
   hive: ^2.2.3
   hive_flutter: ^1.1.0
 

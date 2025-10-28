@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'; // 🔹 Import necesario
 import 'routes.dart';
 
 // 🔹 Librerías Hive
@@ -27,9 +28,23 @@ class MyApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFA7E8F6),
         inputDecorationTheme: InputDecorationTheme(
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-          contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+          contentPadding:
+              const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         ),
       ),
+
+      // ✅ Localizaciones necesarias para showDatePicker y showTimePicker
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('es', 'ES'), // Español
+        Locale('en', 'US'), // Inglés
+      ],
+      locale: const Locale('es', 'ES'),
+
       initialRoute: '/', // LoginScreen será la primera
       routes: appRoutes,
     );
@@ -61,20 +76,19 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void _login() {
-  if (_formKey.currentState!.validate()) {
-    if (_passCtrl.text != '123456') {
-      setState(() {
-        _showForgotPassword = true;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Contraseña incorrecta')),
-      );
-      return; // no navegamos
+    if (_formKey.currentState!.validate()) {
+      if (_passCtrl.text != '123456') {
+        setState(() {
+          _showForgotPassword = true;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Contraseña incorrecta')),
+        );
+        return; // no navegamos
+      }
+      Navigator.pushReplacementNamed(context, '/menuPaciente');
     }
-    Navigator.pushReplacementNamed(context, '/menuPaciente'); 
   }
-}
-
 
   @override
   Widget build(BuildContext context) {
@@ -130,7 +144,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         style: Theme.of(context)
                             .textTheme
                             .headlineSmall
-                            ?.copyWith(fontWeight: FontWeight.w700, color: navy),
+                            ?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: navy,
+                            ),
                       ),
                       const SizedBox(height: 16),
 
@@ -141,8 +158,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           prefixIcon: Icon(Icons.email_outlined),
                         ),
                         keyboardType: TextInputType.emailAddress,
-                        validator: (v) =>
-                            (v != null && v.contains('@')) ? null : 'Correo inválido',
+                        validator: (v) => (v != null && v.contains('@'))
+                            ? null
+                            : 'Correo inválido',
                       ),
                       const SizedBox(height: 12),
 
@@ -152,15 +170,19 @@ class _LoginScreenState extends State<LoginScreen> {
                           labelText: 'Contraseña',
                           prefixIcon: const Icon(Icons.lock_outline),
                           suffixIcon: IconButton(
-                            onPressed: () => setState(() => _obscure = !_obscure),
+                            onPressed: () =>
+                                setState(() => _obscure = !_obscure),
                             icon: Icon(
-                              _obscure ? Icons.visibility : Icons.visibility_off,
+                              _obscure
+                                  ? Icons.visibility
+                                  : Icons.visibility_off,
                             ),
                           ),
                         ),
                         obscureText: _obscure,
-                        validator: (v) =>
-                            (v != null && v.length >= 6) ? null : 'Contraseña invalida',
+                        validator: (v) => (v != null && v.length >= 6)
+                            ? null
+                            : 'Contraseña inválida',
                       ),
                       const SizedBox(height: 12),
 
@@ -168,7 +190,8 @@ class _LoginScreenState extends State<LoginScreen> {
                         children: [
                           Checkbox(
                             value: _remember,
-                            onChanged: (v) => setState(() => _remember = v ?? false),
+                            onChanged: (v) =>
+                                setState(() => _remember = v ?? false),
                           ),
                           const Text('Recuérdame'),
                           const Spacer(),
@@ -189,8 +212,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
-                          child: const Text('Entrar',
-                              style: TextStyle(fontSize: 18)),
+                          child: const Text(
+                            'Entrar',
+                            style: TextStyle(fontSize: 18),
+                          ),
                         ),
                       ),
 
@@ -204,11 +229,13 @@ class _LoginScreenState extends State<LoginScreen> {
                                   onPressed: () {
                                     ScaffoldMessenger.of(context).showSnackBar(
                                       const SnackBar(
-                                          content:
-                                              Text('Función no implementada')),
+                                        content:
+                                            Text('Función no implementada'),
+                                      ),
                                     );
                                   },
-                                  child: const Text('¿Olvidaste tu contraseña?'),
+                                  child: const Text(
+                                      '¿Olvidaste tu contraseña?'),
                                 ),
                               )
                             : const SizedBox(

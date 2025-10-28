@@ -11,4 +11,5 @@ final Map<String, WidgetBuilder> appRoutes = {
   '/glucosa': (context) => const GlucosaPage(),
   '/citas': (context) => const CitasPage(), 
   '/perfil': (context) => const PerfilPacientePage(), 
+
 };

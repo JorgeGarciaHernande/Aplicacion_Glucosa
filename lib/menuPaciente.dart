@@ -1,4 +1,8 @@
 import 'package:esos4/FarmaciasPage.dart';
+import 'package:esos4/solicitar_cita.dart';
+import 'package:esos4/RecomendacionAlimentaria.dart';
+import 'package:esos4/RecetarioPage.dart';
+import 'package:esos4/DietaPage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:fl_chart/fl_chart.dart';
@@ -255,10 +259,14 @@ class _MenuPacienteState extends State<MenuPaciente> {
               onTap: () => Navigator.pushNamed(context, '/glucosa'),
             ),
             _menuCard(
-              icon: Icons.show_chart,
-              title: "Gráficas",
+              icon: Icons.mail,
+              title: "Solicitud",
               color: Colors.blueAccent,
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                context,
+                 MaterialPageRoute(builder: (context) => const SolicitarCitaPage()));
+              },
             ),
           ],
         ),
@@ -281,7 +289,12 @@ class _MenuPacienteState extends State<MenuPaciente> {
               icon: Icons.assignment_sharp,
               title: "Recetario",
               color: const Color.fromARGB(255, 166, 99, 190),
-              onTap: () {},
+              onTap: () {
+              Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const RecetarioPage ()));
+              },
             ),
           ],
         ),
@@ -293,13 +306,20 @@ class _MenuPacienteState extends State<MenuPaciente> {
               icon: Icons.dining_outlined,
               title: "Dieta",
               color: const Color.fromARGB(255, 18, 163, 62),
-              onTap: () {},
+              onTap: () {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const DietaPage()));},
             ),
             _menuCard(
               icon: Icons.restaurant_menu,
               title: "Recomendación Alimenticia",
               color: Colors.orangeAccent,
-              onTap: () {},
+              onTap: () {Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => const RecomendacionAlimentariaPage ()));},
             ),
           ],
         ),
