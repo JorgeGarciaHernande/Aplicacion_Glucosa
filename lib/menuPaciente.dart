@@ -388,7 +388,7 @@ class _MenuPacienteState extends State<MenuPaciente> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          _navItem(Icons.logout, "Salir", 0),
+          _navItem(Icons.logout, "Salr", 0),
           _navItem(Icons.person, "Perfil", 1),
           _navItem(Icons.event_note_rounded, "Citas", 2),
         ],
